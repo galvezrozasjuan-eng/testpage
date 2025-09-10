@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pruebas de Conectividad</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Pruebas de Conectividad</h1>
+    <p class="sub">Sitio de diagnóstico estático (sin backend). Puedes publicarlo en GitHub Pages, Netlify o Vercel.</p>
+  </header>
+
+  <section class="card">
+    <h2>1) IP pública y estado general</h2>
+    <div class="row">
+      <button id="btn-ip">Obtener IP pública</button>
+      <div id="ip-out" class="out"></div>
+    </div>
+    <div class="row">
+      <button id="btn-rt">Medir latencia HTTP (ping)</button>
+      <label><input type="text" id="rt-url" placeholder="https://www.google.com/generate_204" value="https://www.google.com/generate_204"></label>
+      <div id="rt-out" class="out"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2) Prueba HTTP(S) GET</h2>
+    <div class="row col">
+      <label>URL a probar (GET): <input type="text" id="http-url" placeholder="https://example.com" value="https://example.com"></label>
+      <button id="btn-http">Ejecutar GET</button>
+    </div>
+    <div id="http-out" class="out pre"></div>
+  </section>
+
+  <section class="card">
+    <h2>3) Prueba WebSocket (ws/wss)</h2>
+    <div class="row col">
+      <label>URL WebSocket: <input type="text" id="ws-url" placeholder="wss://echo.websocket.events" value="wss://echo.websocket.events"></label>
+      <label>Mensaje a enviar: <input type="text" id="ws-msg" placeholder="hola desde test" value="hola desde test"></label>
+      <button id="btn-ws">Conectar y enviar</button>
+    </div>
+    <div id="ws-out" class="out pre"></div>
+  </section>
+
+  <section class="card">
+    <h2>4) DNS sobre HTTPS (DoH)</h2>
+    <div class="row col">
+      <label>Dominio: <input type="text" id="dns-name" placeholder="example.com" value="example.com"></label>
+      <label>Tipo: 
+        <select id="dns-type">
+          <option value="A">A</option>
+          <option value="AAAA">AAAA</option>
+          <option value="CNAME">CNAME</option>
+          <option value="TXT">TXT</option>
+        </select>
+      </label>
+      <button id="btn-dns">Resolver (Cloudflare DoH)</button>
+    </div>
+    <div id="dns-out" class="out pre"></div>
+  </section>
+
+  <section class="card">
+    <h2>5) Carga de imagen</h2>
+    <div class="row col">
+      <label>URL de imagen: <input type="text" id="img-url" placeholder="https://via.placeholder.com/256" value="https://via.placeholder.com/256"></label>
+      <button id="btn-img">Cargar imagen</button>
+    </div>
+    <div id="img-wrap" class="img-wrap"></div>
+    <div id="img-out" class="out"></div>
+  </section>
+
+  <footer>
+    <p>Hecho para diagnósticos rápidos. Código en <code>test.js</code>. No guarda datos.</p>
+  </footer>
+
+  <script src="./test.js"></script>
+</body>
+</html>
